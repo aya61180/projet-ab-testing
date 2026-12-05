@@ -5,118 +5,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard A/B Testing</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--tx:#1f2430;--mut:#6b7280;--bd:#e5e7eb;--c1:#5b7db1;--c2:#f08a4b;--ok:#2e9e6b}
-@media (prefers-color-scheme:dark){:root{--bg:#14161c;--card:#1d2028;--tx:#e8eaf0;--mut:#9aa1b0;--bd:#2d313c}}
+:root{--bg:#eef1f7;--card:#fff;--tx:#1b2333;--mut:#667085;--bd:#e3e7ef;--c1:#3b6fd4;--c2:#f2994a;--hd1:#1e3a8a;--hd2:#3b6fd4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c25;--tx:#e9ecf3;--mut:#9aa3b5;--bd:#2a3040;--hd1:#111b3d;--hd2:#2b4a9a}}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);padding:20px}
-.wrap{max-width:1000px;margin:auto}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:linear-gradient(120deg,var(--hd1),var(--hd2));color:#fff;padding:28px 20px 60px}
+.in{max-width:1000px;margin:auto}
+header h1{margin:0 0 6px;font-size:24px}
+header p{margin:0;opacity:.85;font-size:14px}
+main{max-width:1000px;margin:-40px auto 30px;padding:0 20px}
+.verdict{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--c2);border-radius:12px;padding:14px 18px;margin-bottom:14px;font-size:15px}
+.verdict b{color:var(--c2)}
 .grid{display:grid;gap:14px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px}
-.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
-.k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.v{font-size:26px;font-weight:600;margin-top:4px}
+.kpi{border-top:4px solid var(--c1)}
+.kpi.o{border-top-color:var(--c2)}
+.kpi.g{border-top-color:#8a94a6}
+.k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.v{font-size:28px;font-weight:700;margin-top:4px}
 .s{font-size:12px;color:var(--mut);margin-top:2px}
+.tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 16px;border-radius:99px;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--c1);color:#fff;border-color:var(--c1)}
+.pane{display:none}.pane.on{display:block}
 h2{font-size:15px;margin:0 0 10px}
 svg{width:100%;height:auto;display:block}
 text{fill:var(--mut);font-size:11px}
 .axis{stroke:var(--bd)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:7px 4px;border-bottom:1px solid var(--bd);text-align:left}
+td,th{padding:8px 4px;border-bottom:1px solid var(--bd);text-align:left}
 th{color:var(--mut);font-weight:500}
-.badge{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(240,138,75,.15);color:var(--c2);font-size:13px;font-weight:600}
+.ok{color:#2e9e6b;font-weight:600}
 .leg span{display:inline-block;margin-right:14px;font-size:12px;color:var(--mut)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-ul{margin:6px 0 0;padding-left:18px;line-height:1.6;font-size:14px}
+ul{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding-bottom:24px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header><div class="in">
 <h1>Test A/B : ancienne page vs nouvelle page</h1>
-<div class="sub">290 584 utilisateurs uniques, du 2 au 24 janvier 2017 (après nettoyage)</div>
+<p>290 584 utilisateurs uniques · du 2 au 24 janvier 2017 · données nettoyées</p>
+</div></header>
+
+<main>
+<div class="verdict"><b>Verdict :</b> la nouvelle page ne convertit pas mieux (p = 0,19). Recommandation : garder l'ancienne page ou tester une nouvelle variante.</div>
 
 <div class="grid kpis">
- <div class="card"><div class="k">Control (old_page)</div><div class="v">12,04 %</div><div class="s">145 274 visiteurs</div></div>
- <div class="card"><div class="k">Treatment (new_page)</div><div class="v">11,88 %</div><div class="s">145 310 visiteurs</div></div>
- <div class="card"><div class="k">Différence</div><div class="v">-0,16 pt</div><div class="s">IC 95 % : [-0,39 ; +0,08]</div></div>
- <div class="card"><div class="k">p-value</div><div class="v">0,19</div><div class="s">z = -1,311 · non significatif</div></div>
+ <div class="card kpi"><div class="k">Control · old_page</div><div class="v">12,04 %</div><div class="s">145 274 visiteurs</div></div>
+ <div class="card kpi o"><div class="k">Treatment · new_page</div><div class="v">11,88 %</div><div class="s">145 310 visiteurs</div></div>
+ <div class="card kpi g"><div class="k">Différence</div><div class="v">-0,16 pt</div><div class="s">IC 95 % : [-0,39 ; +0,08]</div></div>
+ <div class="card kpi g"><div class="k">p-value</div><div class="v">0,19</div><div class="s">z = -1,311 · non significatif</div></div>
 </div>
 
-<div class="grid two">
- <div class="card"><h2>Taux de conversion par groupe (IC 95 %)</h2><svg id="bar" viewBox="0 0 400 260"></svg></div>
- <div class="card"><h2>Différence treatment - control (IC 95 %)</h2><svg id="ic" viewBox="0 0 400 260"></svg></div>
+<div class="tabs">
+ <button class="on" data-t="r">Résultats</button>
+ <button data-t="v">Validité des données</button>
+ <button data-t="p">Puissance</button>
 </div>
 
-<div class="card" style="margin-bottom:14px">
- <h2>Taux de conversion quotidien</h2>
- <div class="leg"><span><i class="dot" style="background:var(--c1)"></i>control</span><span><i class="dot" style="background:var(--c2)"></i>treatment</span></div>
- <svg id="line" viewBox="0 0 900 280"></svg>
-</div>
+<section class="pane on" id="r">
+ <div class="grid two" style="margin-bottom:14px">
+  <div class="card"><h2>Taux de conversion par groupe (IC 95 %)</h2><svg id="bar" viewBox="0 0 400 260"></svg></div>
+  <div class="card"><h2>Différence treatment - control (IC 95 %)</h2><svg id="ic" viewBox="0 0 400 260"></svg></div>
+ </div>
+ <div class="card">
+  <h2>Taux de conversion quotidien <span class="s">(survole un point pour voir la valeur)</span></h2>
+  <div class="leg"><span><i class="dot" style="background:var(--c1)"></i>control</span><span><i class="dot" style="background:var(--c2)"></i>treatment</span></div>
+  <svg id="line" viewBox="0 0 900 280"></svg>
+ </div>
+</section>
 
-<div class="grid two">
+<section class="pane" id="v">
  <div class="card">
   <h2>Contrôles de validité</h2>
   <table>
-   <tr><th>Contrôle</th><th>Résultat</th></tr>
-   <tr><td>Lignes incohérentes supprimées</td><td>3 893</td></tr>
-   <tr><td>Doublons user_id supprimés</td><td>1</td></tr>
-   <tr><td>Valeurs manquantes</td><td>0</td></tr>
-   <tr><td>Répartition 50/50 (SRM)</td><td>p = 0,95 · OK</td></tr>
-   <tr><td>Vérification khi-deux</td><td>p = 0,1899 · identique</td></tr>
+   <tr><th>Contrôle</th><th>Résultat</th><th>Statut</th></tr>
+   <tr><td>Lignes group / landing_page incohérentes (supprimées)</td><td>3 893</td><td class="ok">Nettoyé</td></tr>
+   <tr><td>Doublons user_id (supprimés)</td><td>1</td><td class="ok">Nettoyé</td></tr>
+   <tr><td>Valeurs manquantes</td><td>0</td><td class="ok">OK</td></tr>
+   <tr><td>Répartition 50/50 (SRM)</td><td>p = 0,95</td><td class="ok">OK</td></tr>
+   <tr><td>Vérification par khi-deux</td><td>p = 0,1899</td><td class="ok">Identique au z-test</td></tr>
   </table>
  </div>
- <div class="card">
-  <h2>Puissance statistique</h2>
-  <table>
-   <tr><th>Hausse à détecter</th><th>Visiteurs par groupe</th></tr>
-   <tr><td>+0,1 pt</td><td>1 668 259</td></tr>
-   <tr><td>+0,2 pt</td><td>418 549</td></tr>
-   <tr><td>+0,5 pt</td><td>67 676</td></tr>
-   <tr><td>+1,0 pt</td><td>17 211</td></tr>
-  </table>
-  <div class="s" style="margin-top:8px">Effet minimal détectable ici : 0,34 point (puissance 80 %)</div>
- </div>
-</div>
+</section>
 
-<div class="card" style="margin-top:14px">
- <h2>Conclusion <span class="badge">Pas de différence significative</span></h2>
- <ul>
-  <li>La nouvelle page n'améliore pas la conversion (12,04 % → 11,88 %).</li>
-  <li>L'IC à 95 % contient 0 et le test était assez puissant pour détecter un effet de 0,34 point : un gain important est très improbable.</li>
-  <li><b>Recommandation :</b> garder l'ancienne page ou tester une nouvelle variante.</li>
-  <li><b>Limites :</b> test de 3 semaines (effet de nouveauté possible), pas de segmentation, une seule métrique.</li>
- </ul>
-</div>
-</div>
+<section class="pane" id="p">
+ <div class="grid two">
+  <div class="card">
+   <h2>Taille d'échantillon nécessaire</h2>
+   <table>
+    <tr><th>Hausse à détecter</th><th>Visiteurs par groupe</th></tr>
+    <tr><td>+0,1 pt</td><td>1 668 259</td></tr>
+    <tr><td>+0,2 pt</td><td>418 549</td></tr>
+    <tr><td>+0,5 pt</td><td>67 676</td></tr>
+    <tr><td>+1,0 pt</td><td>17 211</td></tr>
+   </table>
+  </div>
+  <div class="card">
+   <h2>Conclusion</h2>
+   <ul>
+    <li>Effet minimal détectable ici : <b>0,34 point</b> (puissance 80 %).</li>
+    <li>L'IC contient 0 : un gain important de la nouvelle page est très improbable.</li>
+    <li><b>Limites :</b> test de 3 semaines (effet de nouveauté possible), pas de segmentation, une seule métrique.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Projet A/B testing · z-test sur deux proportions, alpha = 5 %</footer>
 
 <script>
 const NS="http://www.w3.org/2000/svg";
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;p.appendChild(e);return e}
-const C1=css('--c1'),C2=css('--c2');
+const C1=css('--c1'),C2=css('--c2'),fr=(v,d)=>v.toFixed(d).replace('.',',');
+
+// Onglets
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
+});
 
 // Graphique 1 : barres avec IC
 (function(){
- const s=document.getElementById('bar'),x0=50,y0=220,h=190,max=15;
+ const s=document.getElementById('bar'),x0=55,y0=220,h=190,max=15;
  const Y=v=>y0-v/max*h;
- for(let v=0;v<=15;v+=5){el(s,'line',{x1:x0,x2:380,y1:Y(v),y2:Y(v),class:'axis'});el(s,'text',{x:x0-8,y:Y(v)+4,'text-anchor':'end'},v+' %')}
+ for(let v=0;v<=15;v+=5){el(s,'line',{x1:x0,x2:385,y1:Y(v),y2:Y(v),class:'axis'});el(s,'text',{x:x0-8,y:Y(v)+4,'text-anchor':'end'},v+' %')}
  [[12.0386,.1638,'Control',C1,110],[11.8808,.1626,'Treatment',C2,250]].forEach(([p,e,l,c,x])=>{
   el(s,'rect',{x:x,y:Y(p),width:80,height:y0-Y(p),fill:c,rx:3});
-  el(s,'line',{x1:x+40,x2:x+40,y1:Y(p-e),y2:Y(p+e),stroke:'#222','stroke-width':2});
-  el(s,'line',{x1:x+30,x2:x+50,y1:Y(p+e),y2:Y(p+e),stroke:'#222','stroke-width':2});
-  el(s,'line',{x1:x+30,x2:x+50,y1:Y(p-e),y2:Y(p-e),stroke:'#222','stroke-width':2});
-  el(s,'text',{x:x+40,y:Y(p+e)-8,'text-anchor':'middle'},p.toFixed(2).replace('.',',')+' %');
+  [[x+40,x+40,Y(p-e),Y(p+e)],[x+30,x+50,Y(p+e),Y(p+e)],[x+30,x+50,Y(p-e),Y(p-e)]].forEach(([a,b,c1,c2])=>el(s,'line',{x1:a,x2:b,y1:c1,y2:c2,stroke:'#222','stroke-width':2}));
+  el(s,'text',{x:x+40,y:Y(p+e)-8,'text-anchor':'middle'},fr(p,2)+' %');
   el(s,'text',{x:x+40,y:y0+18,'text-anchor':'middle'},l);
  });
 })();
 
-// Graphique 2 : IC de la différence
+// Graphique 2 : IC de la différence (axe décalé : plus d'étiquette coupée)
 (function(){
  const s=document.getElementById('ic'),lo=-0.3938,hi=0.0781,d=-0.1578;
- const X=v=>200+v*400;
- for(let v=-0.5;v<=0.31;v+=0.25){el(s,'line',{x1:X(v),x2:X(v),y1:70,y2:190,class:'axis'});el(s,'text',{x:X(v),y:208,'text-anchor':'middle'},v.toFixed(2).replace('.',',')+' pt')}
+ const X=v=>250+v*340;
+ [-0.5,-0.25,0,0.25].forEach(v=>{
+  el(s,'line',{x1:X(v),x2:X(v),y1:70,y2:190,class:'axis'});
+  el(s,'text',{x:X(v),y:208,'text-anchor':'middle'},fr(v,2)+' pt');
+ });
  el(s,'line',{x1:X(0),x2:X(0),y1:60,y2:190,stroke:'#999','stroke-dasharray':'5 4','stroke-width':1.5});
  el(s,'text',{x:X(0),y:52,'text-anchor':'middle'},'0 = aucun effet');
  el(s,'line',{x1:X(lo),x2:X(hi),y1:130,y2:130,stroke:C2,'stroke-width':4});
@@ -124,22 +157,22 @@ const C1=css('--c1'),C2=css('--c2');
  el(s,'line',{x1:X(hi),x2:X(hi),y1:118,y2:142,stroke:C2,'stroke-width':3});
  el(s,'circle',{cx:X(d),cy:130,r:7,fill:C2});
  el(s,'text',{x:X(d),y:112,'text-anchor':'middle'},'-0,16 pt');
- el(s,'text',{x:200,y:240,'text-anchor':'middle'},'L\'IC contient 0 : différence non significative');
+ el(s,'text',{x:200,y:240,'text-anchor':'middle'},"L'IC contient 0 : différence non significative");
 })();
 
-// Graphique 3 : courbes quotidiennes
+// Graphique 3 : courbes quotidiennes avec info-bulles
 (function(){
  const days=["02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24"];
  const c=[12.557,11.381,12.192,12.323,11.535,12.099,11.889,11.964,11.286,11.887,12.205,11.691,12.676,12.049,12.183,12.287,12.481,11.995,11.524,12.594,11.916,12.567,11.801];
  const t=[11.987,11.378,11.665,11.499,12.346,11.621,12.075,11.807,12.634,11.509,12.234,11.125,11.926,11.345,11.917,12.726,12.479,11.722,11.768,11.57,11.801,12.106,12.171];
- const s=document.getElementById('line'),x0=55,x1=880,y0=235,y1=15,mn=10.5,mx=13.5;
+ const s=document.getElementById('line'),x0=60,x1=880,y0=235,y1=15,mn=10.5,mx=13.5;
  const X=i=>x0+i*(x1-x0)/(days.length-1),Y=v=>y0-(v-mn)/(mx-mn)*(y0-y1);
- for(let v=10.5;v<=13.5;v+=0.5){el(s,'line',{x1:x0,x2:x1,y1:Y(v),y2:Y(v),class:'axis'});el(s,'text',{x:x0-8,y:Y(v)+4,'text-anchor':'end'},v.toFixed(1).replace('.',',')+' %')}
+ for(let v=10.5;v<=13.5;v+=0.5){el(s,'line',{x1:x0,x2:x1,y1:Y(v),y2:Y(v),class:'axis'});el(s,'text',{x:x0-8,y:Y(v)+4,'text-anchor':'end'},fr(v,1)+' %')}
  days.forEach((d,i)=>el(s,'text',{x:X(i),y:y0+18,'text-anchor':'middle'},d));
  el(s,'text',{x:x1,y:y0+34,'text-anchor':'end'},'jours de janvier 2017');
- [[c,C1],[t,C2]].forEach(([a,col])=>{
+ [[c,C1,'control'],[t,C2,'treatment']].forEach(([a,col,n])=>{
   el(s,'polyline',{points:a.map((v,i)=>X(i)+','+Y(v)).join(' '),fill:'none',stroke:col,'stroke-width':2});
-  a.forEach((v,i)=>el(s,'circle',{cx:X(i),cy:Y(v),r:3,fill:col}));
+  a.forEach((v,i)=>{const k=el(s,'circle',{cx:X(i),cy:Y(v),r:4,fill:col});el(k,'title',{},n+' · '+days[i]+' janv. : '+fr(v,2)+' %')});
  });
 })();
 </script>
