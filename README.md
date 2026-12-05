@@ -37,7 +37,7 @@ Dataset : *AB Testing Dataset* (Kaggle, à télécharger et placer dans `data/ab
 ![IC de la différence](images/ic_difference.png)
 ![Conversion quotidienne](images/conversion_quotidienne.png)
 
-Dashboard complet : [dashboard.html](dashboard.html) (à ouvrir dans un navigateur, ou via GitHub Pages).
+Dashboard complet : [Voir le dashboard](https://aya61180.github.io/projet-ab-testing/dashboard.html)
 
 ## Conclusion
 La différence n'est pas statistiquement significative : rien ne prouve que la nouvelle page convertisse mieux, et un gain important est très improbable vu la puissance du test. **Recommandation : conserver l'ancienne page** ou tester une nouvelle variante.
